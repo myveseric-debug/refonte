@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  /* Couleurs Officielles Bange Bank */
+  --bange-green-principale: #008425;      
+  /* Pour les éléments secondaires */
+  --bange-green-secondaire-1: #2a893d;
+  --bange-green-secondaire-2: #7dac36;
+  --bange-green-secondaire-3: #b9cf26; 
+  --bange-white: #ffffff;
+  --bange-gray-light: #98b87f;  
+  --bange-text-dark: #333333;   
+  --olive-light: #C9D3A8;
+  
+  /* Variables de fonction (plus facile à maintenir) */
+  --primary-color: var(--bange-green-principale);
+  --secondary-color1: var(--bange-green-secondaire-1);
+  --secondary-color2: var(--bange-green-secondaire-2);
+  --secondary-color3: var(--bange-green-secondaire-3);
+  
+  --bg-light: var(--bange-gray-light);
+  --text-main: var(--bange-text-dark);
+
+/* Définition des familles selon le manuel */
+  --font-bange-main: "Arial Narrow", Arial, sans-serif;
+  --font-bange-body: Arial, Helvetica, sans-serif;
+
+  
+}
+.prose p {
+    margin-bottom: 1rem;
+}
+.prose ul, .prose ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* style des selects */
+
+.react-select__control {
+  background-color: #f9fafb !important; /* gray-50 */
+  border: none !important;
+  border-radius: 0.75rem !important; /* rounded-xl */
+  padding: 4px 8px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  min-height: 48px !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+}
+
+/* État au focus (quand on clique dessus) */
+.react-select__control--is-focused {
+  background-color: white !important;
+  box-shadow: 0 0 0 4px rgba(42, 138, 66, 0.05) !important; /* halo vert bange */
+}
+
+/* 2. Le menu déroulant */
+.react-select__menu {
+  border-radius: 1rem !important;
+  border: 1px solid #f3f4f6 !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1) !important;
+  overflow: hidden !important;
+  z-index: 50 !important;
+}
+
+/* 3. Les options dans la liste */
+.react-select__option {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 12px 16px !important;
+  cursor: pointer !important;
+}
+
+/* Option au survol (hover) */
+.react-select__option--is-focused {
+  background-color: rgba(42, 138, 66, 0.1) !important; /* vert très clair */
+  color: #2a8a42 !important;
+}
+
+/* Option SÉLECTIONNÉE (Fond Vert Bange) */
+.react-select__option--is-selected {
+  background-color: #2a8a42 !important; /* VERT BANGE */
+  color: white !important;
+}
+
+/* 4. Le texte sélectionné affiché */
+.react-select__single-value {
+  color: #374151 !important;
+}
+
+/* 5. Le placeholder */
+.react-select__placeholder {
+  color: #9ca3af !important;
+  font-weight: 500 !important;
+}
+
+/* 6. Supprimer la barre séparatrice moche */
+.react-select__indicator-separator {
+  display: none !important;
+}
+
+/* Le conteneur principal (Control) */
+.bange-select__control {
+  padding: 6px !important;
+  border-radius: 12px !important;
+  border: none !important;
+  background-color: #f9fafb !important; /* gray-50 */
+  box-shadow: none !important;
+  transition: all 0.3s ease !important;
+}
+
+/* État au focus */
+.bange-select__control--is-focused {
+  background-color: white !important;
+  box-shadow: 0 0 0 4px rgba(42, 138, 66, 0.05) !important; /* ring vert très léger */
+}
+
+/* Les badges (MultiValue) */
+.bange-select__multi-value {
+  background-color: #ecfdf5 !important; /* emerald-50 */
+  border-radius: 8px !important;
+  padding: 2px 4px !important;
+}
+
+/* Le texte dans le badge */
+.bange-select__multi-value__label {
+  color: #065f46 !important; /* emerald-800 */
+  font-weight: 800 !important;
+  font-size: 11px !important;
+  text-transform: uppercase;
+}
+
+/* Le bouton 'X' pour supprimer le badge */
+.bange-select__multi-value__remove {
+  color: #065f46 !important;
+  cursor: pointer !important;
+  border-radius: 0 6px 6px 0 !important;
+}
+
+.bange-select__multi-value__remove:hover {
+  background-color: #d1fae5 !important; /* emerald-100 */
+  color: #047857 !important;
+}
+
+/* Cacher la bordure de séparation par défaut si nécessaire */
+.bange-select__indicator-separator {
+  display: none !important;
+}
+
+@layer base {
+  /* Police par défaut pour tout le corps du texte (4.2 Arial Regular) */
+  body {
+  font-family: var(--font-bange-body);
+  font-weight: 400;
+  line-height: 1.6;
+  background-color: var(--bange-green-secondaire-3)/1n; /* Un léger fond pour le web */
+}
+
+  /* Police pour les Titres (4.1 Arial Narrow Bold) */
+  h1, h2, h3, h4, .font-title {
+    font-family: var(--font-bange-main);
+    font-weight: 700; /* Bold */
+    text-transform: none; /* Le manuel montre des majuscules et minuscules */
+  }
+
+  /* Style pour les boutons (4.1 Arial Narrow Bold) */
+  button {
+    font-family: var(--font-bange-main);
+    font-weight: 700;
+    letter-spacing: 0.05em; /* Un peu d'espace pour le web */
+  }
+}
+
+@keyframes slow-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
+}
+.animate-slow-zoom {
+  animation: slow-zoom 20s linear infinite alternate;
+}
+
+@keyframes custom-zoom {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+.animate-bange-zoom {
+    animation: custom-zoom 8s infinite ease-in-out;
+}
